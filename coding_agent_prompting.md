@@ -117,3 +117,276 @@ Good:
 ```
 
 
+# Think Like an Architect
+
+The best coding-agent users provide architectural intent.
+
+Poor:
+
+```text
+Build a feature.
+```
+
+Excellent:
+
+```text
+Build a feature while preserving these architectural
+properties:
+
+- Separation of concerns
+- Testability
+- Dependency inversion
+- Stateless services
+- Idempotent operations
+- Clear domain boundaries
+```
+
+Now the agent understands tradeoffs.
+
+---
+
+# Multi-Step Prompting Beats Giant Prompts
+
+Many developers try this:
+
+```text
+Build the entire application.
+```
+
+Instead:
+
+### Step 1
+
+```text
+Analyze the problem.
+
+Propose architecture.
+
+Do not write code yet.
+```
+
+### Step 2
+
+```text
+Review architecture.
+
+Identify risks.
+```
+
+### Step 3
+
+```text
+Generate implementation plan.
+```
+
+### Step 4
+
+```text
+Implement.
+```
+
+### Step 5
+
+```text
+Generate tests.
+```
+
+This often produces significantly better results than a single massive request.
+
+---
+
+# Ask for Reasoning Before Coding
+
+A **surprisingly** effective pattern:
+
+```text
+Before writing code:
+
+1. Analyze requirements
+2. Identify risks
+3. Identify edge cases
+4. Propose architecture
+5. Then implement
+```
+
+This reduces "first thing that comes to mind" implementations.
+
+---
+
+# The "Senior Engineer" Pattern
+
+This is one of the highest-performing instructions:
+
+```text
+Act as a senior software architect.
+
+Challenge requirements where appropriate.
+
+Identify risks.
+
+Recommend simpler approaches when possible.
+
+Avoid unnecessary complexity.
+```
+
+Without this, agents tend to become **"yes machines."**
+
+---
+
+# The Debugging Pattern
+
+When debugging:
+
+```text
+Problem:
+
+<error>
+
+Expected Behavior:
+
+<what should happen>
+
+Actual Behavior:
+
+<what happens>
+
+Relevant Files:
+
+<files>
+
+Recent Changes:
+
+<what changed>
+
+Hypotheses:
+
+<optional>
+
+Task:
+
+Identify root cause before proposing fixes. Propose fixes first before implementing.
+```
+
+---
+
+# The Architecture Review Pattern
+
+One of the most valuable uses of coding agents:
+
+```text
+Review this architecture as a staff engineer.
+
+Evaluate:
+
+- Scalability
+- Maintainability
+- Security
+- Complexity
+- Failure modes
+- Operational concerns
+
+Challenge assumptions.
+
+Recommend alternatives.
+```
+
+Agents are frequently better at **architecture reviews** than code generation.
+
+---
+
+# Common Mistakes
+
+## Mistake #1: Under-Specifying
+
+```text
+Build a CRM.
+```
+
+Not enough information.
+
+---
+
+## Mistake #2: Over-Constraining
+
+```text
+Create exactly 17 classes,
+with 4 methods each...
+```
+
+Micromanagement often harms outcomes.
+
+---
+
+## Mistake #3: Hiding Context
+
+Developers often know:
+
+* team size
+* deployment environment
+* traffic expectations
+* budget constraints
+
+but fail to tell the agent.
+
+Those details often determine the correct design.
+
+---
+
+## Mistake #4: Asking for Code Too Early
+
+Start with:
+
+```text
+Analyze first.
+```
+
+Then:
+
+```text
+Design.
+```
+
+Then:
+
+```text
+Implement.
+```
+
+---
+
+# Advanced Pattern: Persistent Project Context
+
+For long-running projects, maintain a reusable project specification.
+
+```text
+Project Standards
+
+Language:
+- Python 3.12
+
+Architecture:
+- Services
+- Repositories
+- Adapters
+- Dependency Injection
+
+Models:
+- Pydantic v2
+
+Testing:
+- Pytest
+
+Style:
+- Ruff
+- MyPy
+
+Principles:
+- SOLID
+- Dependency Inversion
+- Immutable domain models
+- Explicit interfaces
+```
+
+This becomes the **"system prompt"** for your project.
+
+Put this in your project AGENTS.md file and refer to it in every prompt.
