@@ -84,6 +84,7 @@ Do not introduce new patterns.
 Requirements:
 
 - Type hints everywhere
+- Pydocs at the module, class, and function level. Architectural docs at the module level.
 - No comments unless necessary
 - Functions under 50 lines
 - Pydantic v2 models immutable where possible
@@ -103,4 +104,16 @@ Good:
 4. Source code for each file
 5. Unit tests
 ```
+
+## Validation
+
+Good:
+
+```text
+- All unit tests pass
+- Ruff linter passes
+- Existing domain models are not modified
+- Vulnerability scan passes
+```
+
 
