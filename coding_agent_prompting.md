@@ -390,3 +390,22 @@ Principles:
 This becomes the **"system prompt"** for your project.
 
 Put this in your project AGENTS.md file and refer to it in every prompt.
+
+---
+
+# Personal Architectural Preferences
+
+```text
+Architecture Principles
+
+- Service layer owns business logic
+- Adapters isolate external dependencies
+- Protocols define contracts
+- Pydantic models are immutable by default
+- Domain objects are versionable
+- Side effects occur only at boundaries
+- Dependency injection over globals
+- Strong typing everywhere
+- Explicit data contracts
+- Test business logic without infrastructure
+```
